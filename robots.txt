@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /app/admin/
+Sitemap: https://jagatoko.pratamabuild.id/sitemap.xml
