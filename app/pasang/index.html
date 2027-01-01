@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pasang Jaga Toko</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff;color:#151515;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:36px 22px 30px;text-align:center}
+.logo{width:104px;height:104px;border-radius:26px;box-shadow:0 10px 30px rgba(215,38,61,.25)}
+h1{font-size:28px;margin-top:18px;letter-spacing:-.01em}h1 span{color:#D7263D}
+.sub{color:#5b5f68;font-size:16px;line-height:1.5;margin-top:8px;max-width:360px}
+.st{margin-top:18px;font-size:15px;font-weight:700;padding:10px 16px;border-radius:999px;display:none}
+.ok{background:#E8F7EE;color:#167a3e}.wait{background:#FFF6DA;color:#8a6500}.bad{background:#FDE8EA;color:#B3182E}
+.btn{display:block;width:100%;max-width:380px;border:0;border-radius:18px;padding:20px;font-size:20px;font-weight:800;margin-top:26px;cursor:pointer;text-decoration:none}
+.red{background:#D7263D;color:#fff;box-shadow:0 10px 24px rgba(215,38,61,.3)}.ghost{background:#F3F1EE;color:#151515;font-size:17px;margin-top:12px}
+.card{display:none;margin-top:24px;max-width:380px;width:100%;background:#F7F5F2;border-radius:18px;padding:18px;text-align:left;font-size:16px;line-height:1.55}
+.card b{color:#D7263D}.card ol{padding-left:20px}.card li{margin:6px 0}
+.foot{margin-top:auto;padding-top:30px;color:#9a9da4;font-size:13px}
+</style></head><body>
+<img class="logo" src="../icon-192.png" alt="Jaga Toko">
+<h1>Pasang <span>Jaga Toko</span></h1>
+<div class="sub" id="sub">Satu ketukan, aplikasi langsung ada di layar HP Anda.</div>
+<div class="st" id="st"></div>
+<button class="btn red" id="pasang">Pasang aplikasi</button>
+<a class="btn ghost" id="buka" href="../">Buka Jaga Toko</a>
+<div class="card" id="manual"></div>
+<div class="foot">Jaga Toko · jagatoko.pratamabuild.id</div>
+<iframe id="fr" title="sambung" style="display:none"></iframe>
+<script>
+(function(){
+const $=id=>document.getElementById(id),st=$('st'),btn=$('pasang'),man=$('manual');
+const ua=navigator.userAgent,android=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua);
+const inApp=/; wv\)|WhatsApp|FBAN|FBAV|Instagram|Line\//i.test(ua);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+let dp=null;
+function status(t,c){st.textContent=t;st.className='st '+c;st.style.display='inline-block'}
+function manual(){
+ man.style.display='block';
+ if(inApp){man.innerHTML='Halaman ini terbuka di dalam aplikasi lain (misalnya WhatsApp).<ol><li>Ketuk <b>titik tiga ⋮</b> di kanan atas.</li><li>Pilih <b>Buka di Chrome</b> (atau "Buka di browser").</li><li>Di Chrome, ketuk <b>Pasang aplikasi</b>.</li></ol>';return}
+ if(ios){man.innerHTML='Di iPhone:<ol><li>Buka halaman ini di <b>Safari</b>.</li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li></ol>';return}
+ man.innerHTML='Kalau tombol di atas tidak memunculkan pilihan Instal:<ol><li>Ketuk <b>titik tiga ⋮</b> di kanan atas Chrome.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Ketuk <b>Instal</b>. Ikon Jaga Toko muncul di layar HP.</li></ol>';
+}
+/* sambungkan toko bila link berisi kunci toko (#sambung=...) */
+const m=location.hash.match(/sambung=([0-9a-f-]{36})\.([A-Za-z0-9_-]{32,})/);
+function tersambung(){try{const s=JSON.parse(localStorage.getItem('jt_sinkron')||'null');return !!(s&&m&&s.id===m[1])}catch(e){return false}}
+if(m){
+ if(tersambung()){status('✓ Toko sudah tersambung ke HP ini','ok')}
+ else{
+  status('Menyambungkan toko…','wait');
+  $('fr').src='../#sambung='+m[1]+'.'+m[2];
+  let n=0;const t=setInterval(()=>{n++;if(tersambung()){clearInterval(t);status('✓ Toko tersambung ke HP ini','ok')}else if(n>40){clearInterval(t);status('Belum tersambung. Periksa internet lalu muat ulang.','bad')}},500);
+ }
+ history.replaceState(null,'',location.pathname); /* kunci tidak tertinggal di alamat */
+}
+if(standalone){btn.style.display='none';$('sub').textContent='Jaga Toko sudah terpasang di HP ini.'}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+addEventListener('appinstalled',()=>{dp=null;btn.style.display='none';man.style.display='none';$('sub').textContent='Berhasil! Ikon Jaga Toko sudah ada di layar HP. Ketuk ikonnya untuk membuka.';status('✓ Aplikasi terpasang','ok')});
+btn.onclick=async()=>{
+ if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome!=='accepted')manual();return}
+ manual();
+};
+if(inApp)manual();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+})();
+</script>
+</body></html>
