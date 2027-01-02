@@ -20,7 +20,7 @@ a{color:#D7263D;font-weight:700}
 </style>
 </head>
 <body>
-<div class="top"><div class="w"><h1>Kebijakan Privasi Jaga Toko</h1><div class="ver">Versi JT-PRIVASI-2026-12 · berlaku sejak 28 Desember 2026</div></div></div>
+<div class="top"><div class="w"><h1>Kebijakan Privasi Jaga Toko</h1><div class="ver">Versi JT-PRIVASI-2027-01 · berlaku sejak 2 Januari 2027</div></div></div>
 <div class="w">
 
 <div class="box hl"><b>Ringkasnya:</b> data wajah karyawan hanya dipakai untuk absen dan membuka kasir, hanya disimpan di HP toko yang dipakai absen, tidak pernah dikirim ke server kami, dan dihapus otomatis saat karyawan berhenti bekerja atau tidak dipakai 90 hari. Karyawan boleh menolak atau menarik persetujuan kapan saja dan tetap bisa absen memakai PIN.</div>
@@ -38,6 +38,7 @@ a{color:#D7263D;font-weight:700}
 <tr><td>Data toko</td><td>Nama toko, kota, nama &amp; nomor WhatsApp pemilik</td><td>Server Jaga Toko</td></tr>
 <tr><td>Data karyawan</td><td>Nama, posisi, nomor WhatsApp, upah, jadwal, catatan absen, PIN</td><td>Server Jaga Toko</td></tr>
 <tr><td>Data transaksi</td><td>Nota, stok, pengantaran, nama/WhatsApp pembeli bila dicatat</td><td>Server Jaga Toko</td></tr>
+<tr><td>Data pesanan online</td><td>Nama, nomor WhatsApp, alamat antar (bila minta diantar), catatan, dan barang yang dipesan pembeli</td><td>Server Jaga Toko</td></tr>
 <tr><td><b>Data wajah (biometrik)</b></td><td>Pola wajah berupa deretan angka hasil pembacaan kamera, dan satu foto kecil untuk tampilan daftar karyawan</td><td><b>Hanya HP toko yang dipakai absen</b></td></tr>
 </table>
 
@@ -51,15 +52,25 @@ a{color:#D7263D;font-weight:700}
 <li><b>Pencegahan foto palsu:</b> aplikasi memeriksa kedipan mata saat absen.</li>
 </ul>
 
-<h2>4. Berapa lama data disimpan</h2>
+<h2>4. Pesanan online dari pembeli</h2>
+<p>Bila pemilik toko menyalakan pesan online, pembeli dapat memesan lewat QR toko tanpa membuat akun.</p>
+<ul>
+<li>Pembeli hanya mengisi nama dan nomor WhatsApp, ditambah alamat bila minta diantar.</li>
+<li>Data itu hanya dipakai toko yang dipesan untuk memproses dan mengabari pesanan tersebut. Data tidak dipakai untuk promosi, tidak dijual, dan tidak dibagikan ke toko lain.</li>
+<li>Yang bisa melihat pesanan hanya pemilik, admin, dan kasir toko tersebut.</li>
+<li>Pembeli tidak bisa melihat data toko selain nama toko, alamat, nomor WhatsApp toko, serta daftar barang dan harganya. Jumlah stok tidak ditampilkan, hanya keterangan tersedia atau habis.</li>
+</ul>
+
+<h2>5. Berapa lama data disimpan</h2>
 <table>
 <tr><th>Data</th><th>Dihapus ketika</th></tr>
 <tr><td>Data wajah</td><td>Langsung saat karyawan dinonaktifkan, saat persetujuan ditarik, atau saat pemilik memilih "Hapus semua data wajah". Otomatis bila tidak dipakai absen selama 90 hari.</td></tr>
+<tr><td>Data pesanan online</td><td>Otomatis 90 hari setelah pesanan dibuat. Aplikasi toko hanya menampilkan pesanan 30 hari terakhir. Pembeli yang ingin datanya dihapus lebih cepat dapat meminta kepada toko atau menghubungi kami.</td></tr>
 <tr><td>Data toko, karyawan, dan transaksi</td><td>Selama toko memakai Jaga Toko. Bila pemilik toko meminta penghapusan atau berhenti berlangganan, data dihapus dari server paling lambat 7 hari setelah permintaan diterima.</td></tr>
 </table>
 <p>Data wajah juga hilang bila aplikasi dihapus dari HP toko atau data browser dibersihkan.</p>
 
-<h2>5. Hak karyawan dan pemilik data</h2>
+<h2>6. Hak karyawan dan pemilik data</h2>
 <p>Sesuai UU Pelindungan Data Pribadi, setiap orang yang datanya tercatat berhak untuk:</p>
 <ul>
 <li>mengetahui dan mendapatkan salinan datanya;</li>
@@ -69,7 +80,7 @@ a{color:#D7263D;font-weight:700}
 </ul>
 <p>Cara paling cepat: minta kepada pemilik toko. Pemilik toko dapat menghapus data wajah karyawan langsung di aplikasi (menu Karyawan → "Hapus data wajah"). Bila perlu bantuan, hubungi kami lewat kontak di bawah.</p>
 
-<h2>6. Keamanan</h2>
+<h2>7. Keamanan</h2>
 <ul>
 <li>Semua pengiriman data memakai koneksi terenkripsi (HTTPS).</li>
 <li>Data setiap toko di server dikunci dengan kunci acak milik toko itu; server hanya menyimpan sidik (hash) kuncinya.</li>
@@ -78,14 +89,14 @@ a{color:#D7263D;font-weight:700}
 <li>Kami menyarankan HP toko memakai kunci layar dan tidak dipinjamkan.</li>
 </ul>
 
-<h2>7. Bila terjadi kebocoran data</h2>
+<h2>8. Bila terjadi kebocoran data</h2>
 <p>Bila terjadi kegagalan pelindungan data pribadi, kami memberi tahu pemilik toko secara tertulis, termasuk data apa yang terdampak, kapan dan bagaimana terjadinya, serta langkah penanganannya, sesuai ketentuan UU Pelindungan Data Pribadi. Pemberitahuan dikirim paling lambat 3 x 24 jam sejak kejadian diketahui.</p>
 <p>Data hanya diberikan kepada aparat penegak hukum atau instansi berwenang bila ada permintaan tertulis yang sah berdasarkan peraturan perundang-undangan, sebatas data yang diminta, dan dicatat oleh kami.</p>
 
-<h2>8. Kontak</h2>
+<h2>9. Kontak</h2>
 <div class="box">Jaga Toko · Pratama Build &amp; Construction<br>Banjar Anyar, Kediri, Tabanan, Bali<br>WhatsApp: <a href="https://wa.me/6285745026574">0857-4502-6574</a></div>
 
-<h2>9. Perubahan kebijakan</h2>
+<h2>10. Perubahan kebijakan</h2>
 <p>Bila kebijakan ini berubah, versi dan tanggal di bagian atas halaman diperbarui. Untuk perubahan yang menyangkut data wajah, karyawan akan diminta persetujuan ulang di aplikasi.</p>
 </div>
 </body>
